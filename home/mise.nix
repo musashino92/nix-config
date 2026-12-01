@@ -26,7 +26,7 @@
     ${pkgs.mise}/bin/mise use --global node@lts
     ${pkgs.mise}/bin/mise use --global bun@latest
     ${pkgs.mise}/bin/mise use --global deno@latest
-    ${pkgs.mise}/bin/mise use --global uv@latest
+    ${pkgs.mise}/bin/mise use --global ubi:astral-sh/uv@latest
     ${pkgs.mise}/bin/mise use --global rust@stable
   '';
 }
