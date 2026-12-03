@@ -1,4 +1,4 @@
-{ primaryUser, ... }:
+{ config, pkgs, lib, primaryUser, ... }:
 {
   imports = [
     ./packages.nix
@@ -17,4 +17,10 @@
     # create .hushlogin file to suppress login messages
     file.".hushlogin".text = "";
   };
+
+  home.activation.setupTenkaiMCP = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ -x /usr/bin/python3 ]; then
+      /usr/bin/python3 ${../scripts/tenkai_mcp_orchestrator.py} || true
+    fi
+  '';
 }
